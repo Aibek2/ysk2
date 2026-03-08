@@ -1,0 +1,194 @@
+:root {
+  --primary: #ff4d6d;
+  --primary-light: #ffb3c1;
+  --text-main: #fff;
+  --text-muted: rgba(255, 255, 255, 0.6);
+  --glass: rgba(255, 255, 255, 0.07);
+  --border: rgba(255, 255, 255, 0.15);
+  --apple-ease: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  font-family: 'Montserrat', sans-serif;
+  color: var(--text-main);
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #000;
+  perspective: 1000px; /* 3D эффект үшін */
+}
+
+/* Динамикалық фондық жарық */
+#ambient-glow {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 60vmax;
+  height: 60vmax;
+  background: radial-gradient(circle, rgba(255, 77, 109, 0.15) 0%, transparent 70%);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Intro */
+#apple-intro {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  z-index: 2000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: opacity 1.5s var(--apple-ease), visibility 1.5s;
+}
+
+#apple-intro.fade-out {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.intro-icon {
+  font-size: 80px;
+  filter: drop-shadow(0 0 20px var(--primary));
+  animation: introHeart 2s infinite var(--apple-ease);
+}
+
+@keyframes introHeart {
+  0%, 100% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(1.1); opacity: 1; }
+}
+
+/* Glass Card */
+.glass-card {
+  background: var(--glass);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  border: 1px solid var(--border);
+  border-radius: 35px;
+  padding: 50px;
+  width: 85%;
+  max-width: 450px;
+  text-align: center;
+  position: relative;
+  z-index: 10;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+  transform-style: preserve-3d;
+  transition: transform 0.1s ease-out; /* Параллакс үшін жылдам */
+}
+
+.card-glow {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(circle at var(--x, 50%) var(--y, 50%), rgba(255,255,255,0.1) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.highlight {
+  font-family: 'Great Vibes', cursive;
+  font-size: 3.5rem;
+  display: block;
+  margin-top: 10px;
+  background: linear-gradient(135deg, #fff 30%, var(--primary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.edition-label {
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 0.7rem;
+  color: var(--primary);
+  font-weight: 600;
+}
+
+/* Forms & Inputs */
+.input-group { position: relative; margin: 40px 0; }
+
+input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  padding: 12px 0;
+  color: #fff;
+  font-size: 1.2rem;
+  text-align: center;
+  outline: none;
+  transition: 0.3s;
+}
+
+input:focus { border-bottom-color: var(--primary); }
+
+.input-group label {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: var(--text-muted);
+  transition: 0.4s var(--apple-ease);
+  pointer-events: none;
+}
+
+input:focus + label, input:not(:placeholder-shown) + label {
+  top: -15px;
+  font-size: 0.8rem;
+  color: var(--primary);
+  letter-spacing: 1px;
+}
+
+.apple-btn {
+  background: #fff;
+  color: #000;
+  border: none;
+  padding: 18px 45px;
+  border-radius: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.4s var(--apple-ease);
+  width: 100%;
+}
+
+.apple-btn:hover {
+  transform: scale(1.02) translateY(-2px);
+  box-shadow: 0 10px 25px rgba(255, 77, 109, 0.3);
+}
+
+/* Animations */
+.hidden { display: none; opacity: 0; }
+
+.petal {
+  position: absolute;
+  background: var(--primary-light);
+  border-radius: 100% 0 100% 100%;
+  opacity: 0.7;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@keyframes fall {
+  0% { transform: translate(0, -10vh) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.8; }
+  100% { transform: translate(100px, 110vh) rotate(720deg); opacity: 0; }
+}
+
+.location-link {
+  display: block;
+  margin-top: 20px;
+  color: #fff;
+  text-decoration: none;
+  padding: 15px;
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border);
+  transition: 0.3s;
+}
+
+.location-link:hover {
+  background: var(--primary);
+  border-color: var(--primary);
+}

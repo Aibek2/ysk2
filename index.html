@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>8 Наурыз Құттықтау</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="apple-intro">
+        <div class="intro-icon">❤️</div>
+    </div>
+
+    <div id="ambient-glow"></div>
+    <div id="petals-container"></div>
+    <div id="hearts-container"></div>
+    
+    <audio id="music" src="https://cdn.pixabay.com/audio/2022/03/15/audio_9b4e7c4c63.mp3" loop></audio>
+
+    <main class="viewport">
+        <div class="glass-card" id="main-card">
+            <div class="card-glow"></div>
+            
+            <header class="card-header">
+                <span class="edition-label">11 "А" Сыныбына арналған</span>
+                <h1>Арулар,<br><span class="highlight">Мерекелеріңізбен!</span></h1>
+                <p class="subtitle">Көктемгі ең жарқын сәттер сендермен бірге</p>
+            </header>
+
+            <form id="authForm">
+                <div class="input-group">
+                    <input type="text" id="name" placeholder=" " required autocomplete="off">
+                    <label for="name">Есіміңді жаз...</label>
+                </div>
+                <button type="submit" class="apple-btn">
+                    <span>Құттықтауды ашу</span>
+                </button>
+            </form>
+
+            <div id="greeting" class="hidden">
+                <div class="message-content">
+                    <p id="greetingText"></p>
+                </div>
+                <div class="info-footer">
+                    <p>Кездесу орны мен уақыты:</p>
+                    <a href="https://go.2gis.com/vDb5N" 
+                       target="_blank" class="location-link">
+                        📍 <strong>Адрес</strong> • Дүйсенбі, 18:00
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="javascript.js"></script>
+</body>
+</html>
